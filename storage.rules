@@ -1,0 +1,18 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Helper: Checks if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Media Folder Rules for ZooMart Listings
+    // - Anyone authenticated can read listing media files (photos/videos)
+    // - Sellers can upload files under listings/{listingId}/
+    match /listings/{listingId}/{allPaths=**} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated();
+    }
+  }
+}
